@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#090a0d">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#efefe9">
   <meta name="description" content="Technical and product support specialist with experience at 1inch Labs and Poloniex. Open to remote roles. Privacy, self-hosting and small open-source tools.">
   <meta property="og:title" content="inchigor">
   <meta property="og:description" content="Technical and product support in Web3. Open to remote roles. Building small tools for more control over everyday digital life.">
@@ -107,7 +107,7 @@
     .radar-card:hover .repo-mark{transform:translate(2px,-2px);color:#d7dfef}
     .radar-intro{margin:-8px 0 24px 182px;max-width:700px;color:#7f8b9e;font-size:14px;line-height:1.6}
 
-    .links{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
     .social{text-decoration:none;display:flex;align-items:center;justify-content:space-between;min-height:100px;transition:transform .28s cubic-bezier(.16,.78,.2,1),border-color .25s ease,background .25s ease,box-shadow .25s ease}
     .social:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.20);background:rgba(255,255,255,.052);box-shadow:0 24px 54px rgba(0,0,0,.13)}
     .social span:last-child{color:#738097;transition:transform .25s ease,color .25s ease}.social:hover span:last-child{transform:translate(4px,-4px);color:#cfd8e8}
@@ -149,9 +149,11 @@
     .motion [data-reveal="card"]{transform:perspective(1100px) translateY(92px) scale(.94) rotateX(7deg);transform-origin:center bottom;filter:blur(12px);transition:opacity .94s ease,transform 1.05s cubic-bezier(.16,.78,.2,1),filter .74s ease}
     .motion [data-reveal="tool"],.motion [data-reveal="radar"]{transform:translateY(76px) scale(.94);filter:blur(10px);transition:opacity .88s ease,transform .96s cubic-bezier(.16,.78,.2,1),filter .68s ease}
     .motion [data-reveal="social"]{transform:translateY(68px) scale(.95);filter:blur(9px);transition:opacity .86s ease,transform .96s cubic-bezier(.16,.78,.2,1),filter .68s ease}
-    .motion [data-reveal].visible{opacity:1;transform:none;filter:blur(0);clip-path:inset(0 0 0 0);letter-spacing:inherit}
+    .motion [data-reveal].visible{opacity:1;transform:none;filter:blur(0);letter-spacing:inherit}
+    .motion [data-reveal="title"].visible{clip-path:inset(0 0 0 0)}
 
     @media(max-width:900px){
+      .links{grid-template-columns:repeat(2,minmax(0,1fr))}
       h1{font-size:clamp(3.3rem,9vw,5.8rem)}.section-title{font-size:clamp(2.1rem,5.6vw,3.35rem)}
       .project{grid-column:span 6}
       .daily-grid,.radar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.radar-intro{margin-left:0}
@@ -180,6 +182,361 @@
       *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition-duration:.01ms!important}
       .scene{transform:none!important}.intro,[data-reveal]{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}
     }
+
+
+
+    /* V3 / Bold editorial contrast - new visual system, CSS-first and self contained */
+    :root{--bg:#efefe9;--text:#19172b;--muted:#535a68;--line:rgba(22,19,41,.13);--max:1240px;--radius:23px}
+    html{scroll-padding-top:95px}
+    body{background:#efefe9;color:#201d31}
+    .scene,.grid,.noise{display:none!important}
+    ::selection{background:#bbff9d;color:#1a1538}
+    nav{top:19px;left:50%;width:min(calc(100% - 40px),1140px);padding:13px 20px 13px 24px;background:#20192f;backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16);box-shadow:0 15px 44px rgba(33,25,60,.18)}
+    nav.compact{width:min(calc(100% - 40px),1090px);padding:9px 16px 9px 22px;background:#20192f;box-shadow:0 14px 35px rgba(33,25,60,.2)}
+    .brand{color:#fff;font-size:17px;font-weight:850;letter-spacing:-.065em}
+    .brand::after{content:'✳';display:inline-block;margin-left:7px;font-size:12px;color:#c5ffa6;vertical-align:top}
+    .nav-links a{color:#d3cee3;font-size:13px}
+    .nav-links a:hover{color:#20192f;background:#dcfbc2}
+    main{width:min(calc(100% - 48px),var(--max))}
+    .hero{padding:106px 0 18px;min-height:0;display:block;position:relative}
+    .hero-shell{position:relative;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);min-height:655px;border-radius:36px;isolation:isolate;background:#d8cafa;overflow:hidden;box-shadow:0 28px 75px rgba(65,43,99,.12),inset 0 1px rgba(255,255,255,.75)}
+    .hero-shell::before{content:'';position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 0% 0%,#f8edff 0,transparent 48%),radial-gradient(circle at 77% 92%,#adc9fb 0,transparent 55%);pointer-events:none}
+    .hero-inner{align-self:center;position:relative;z-index:3;padding:65px 0 66px 61px;max-width:none;width:100%}
+    .hero-overline{display:flex;align-items:center;gap:12px;font-size:11px;text-transform:uppercase;font-weight:750;letter-spacing:.12em;color:#46336e;margin-bottom:29px}
+    .hero-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#272044;color:#d0ffa4;font-size:24px;font-weight:900;letter-spacing:-.09em;text-transform:none}
+    h1{max-width:700px;margin:0 0 22px;font-size:clamp(3.5rem,5.9vw,5.6rem);font-weight:850;letter-spacing:-.075em;line-height:.99;color:#241b42;text-wrap:initial}
+    h1 em{font-style:normal;color:#6853f5}
+    .hero-copy{color:#47445a;text-shadow:none;max-width:490px;font-size:clamp(1rem,1.35vw,1.16rem);line-height:1.61;margin:0}
+    .hero-meta{margin-top:21px;color:#554b72;gap:6px}
+    .hero-meta span{border:1px solid rgba(38,22,77,.18);background:rgba(255,255,255,.25);padding:6px 9px;border-radius:999px;font-size:11px}
+    .hero-meta span::after{display:none}
+    .hero-actions{margin-top:27px;gap:9px}
+    .btn{padding:13px 17px;border-radius:14px;font-size:13px;font-weight:730;backdrop-filter:none;box-shadow:none}
+    .btn.primary{color:#fff;background:#261b47;border-color:#261b47;box-shadow:0 9px 18px rgba(39,26,77,.13)}
+    .btn.primary:hover{background:#473379;border-color:#473379}
+    .btn.secondary{background:rgba(255,255,255,.52);color:#241b42;border:1px solid rgba(38,27,71,.16)}
+    .btn.secondary:hover{background:#fff}
+    .hero-availability{display:inline-flex;align-items:center;gap:10px;margin-top:31px;color:#43335a;font-size:11.5px;font-weight:660;line-height:1.5}
+    .availability-dot{width:8px;height:8px;border-radius:50%;flex:none;background:#1e966f;box-shadow:0 0 0 4px rgba(44,183,129,.15);animation:availability-pulse 2.9s ease-in-out infinite}
+    @keyframes availability-pulse{50%{box-shadow:0 0 0 7px rgba(44,183,129,.055)}}
+    .hero-visual{position:relative;z-index:1;min-height:655px;overflow:hidden;display:grid;align-items:center;justify-items:center;padding:70px 35px 35px 12px;isolation:isolate}
+    .hero-visual::before{content:'';position:absolute;width:710px;height:710px;left:2%;top:-14%;border-radius:50%;background:radial-gradient(circle at 46% 46%,#9ca9ff,#8263ff 48%,#8f70f5 61%,transparent 63%);opacity:.61;filter:blur(0);z-index:-2;animation:spectrum-sway 12s ease-in-out infinite alternate}
+    @keyframes spectrum-sway{from{transform:translate(-16px,7px) rotate(-4deg) scale(.94)}to{transform:translate(17px,-8px) rotate(7deg) scale(1.08)}}
+    .visual-blob{position:absolute;z-index:-1;pointer-events:none}
+    .visual-blob-a{width:310px;height:310px;border-radius:41% 59% 55% 45%;background:#c9ffb0;top:-76px;right:-87px;transform:rotate(-28deg);box-shadow:0 10px 0 rgba(42,21,70,.05);animation:sticker-float 10s ease-in-out infinite alternate}
+    .visual-blob-b{width:240px;height:240px;border-radius:50% 35% 60% 45%;background:#ffb4cb;left:-75px;bottom:-81px;transform:rotate(16deg);animation:sticker-float 11s ease-in-out infinite alternate-reverse}
+    .visual-window{position:relative;width:min(100%,485px);min-height:465px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:#222041;border:1px solid #312b57;color:#f9f5ff;border-radius:27px;box-shadow:0 28px 0 -15px #e3ffb9,0 42px 60px rgba(34,23,72,.38);transform:rotate(-6deg);transition:transform .5s cubic-bezier(.2,.75,.2,1),background .5s ease;animation:window-enter 1.1s both .1s}
+    .visual-window:hover{transform:rotate(-2deg) translateY(-7px)}
+    .visual-window-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 20px;border-bottom:1px solid rgba(255,255,255,.12);font-size:9px;font-weight:750;letter-spacing:.13em;color:#d9d4ef}
+    .visual-dots{display:flex;gap:5px}.visual-dots i{width:7px;height:7px;border-radius:50%;background:#ffbaa7}.visual-dots i:nth-child(2){background:#f5ed89}.visual-dots i:nth-child(3){background:#a8eac6}
+    .visual-center{position:relative;display:flex;align-items:center;flex-direction:column;text-align:center;padding:17px 15px}
+    .visual-sigil{position:relative;width:200px;height:200px;margin-bottom:12px}
+    .sigil-ring{position:absolute;inset:14px;border:1.4px solid rgba(191,171,255,.58);border-radius:38%;transform:rotate(-29deg);animation:sigil-spin 28s linear infinite}
+    .sigil-two{inset:30px;border-color:#bef4e9;border-radius:48%;transform:rotate(46deg);animation-direction:reverse;animation-duration:33s}
+    .sigil-three{inset:43px;border-color:#f9b4d1;border-radius:28%;transform:rotate(-13deg);animation-duration:38s}
+    .sigil-core{position:absolute;inset:68px;border-radius:19px;display:grid;place-items:center;color:#251840;background:#ceff9f;font-size:50px;font-weight:900;line-height:1;letter-spacing:-.13em;box-shadow:0 0 36px rgba(191,255,154,.23)}
+    .visual-category{font-size:10px;letter-spacing:.18em;color:#a3eecf;font-weight:760}
+    .visual-phrase{max-width:290px;margin:9px 0 0;color:#fff;font-size:clamp(20px,2vw,26px);line-height:1.15;letter-spacing:-.045em;font-weight:810}
+    .visual-phrase span{color:#bbffa6}
+    .visual-tabs{display:flex;gap:6px;padding:13px 17px 18px;justify-content:center}
+    .visual-tab{appearance:none;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.035);color:#cdcee1;padding:9px 10px;border-radius:11px;font:inherit;font-size:11px;font-weight:680;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+    .visual-tab.active,.visual-tab:hover{background:#ceff9f;color:#20192f;border-color:#ceff9f}
+    .visual-window[data-viz-state="hosting"]{background:#24394a}
+    .visual-window[data-viz-state="hosting"] .sigil-core{background:#9de7f5}
+    .visual-window[data-viz-state="hosting"] .visual-phrase span{color:#9de7f5}
+    .visual-window[data-viz-state="hosting"] .visual-category{color:#9de7f5}
+    .visual-window[data-viz-state="open"]{background:#3a2447}
+    .visual-window[data-viz-state="open"] .sigil-core{background:#ffc6a7}
+    .visual-window[data-viz-state="open"] .visual-phrase span{color:#ffc6a7}
+    .visual-window[data-viz-state="open"] .visual-category{color:#ffc6a7}
+    .visual-stamp{position:absolute;z-index:5;right:16px;top:24px;width:118px;height:118px;padding:16px;border-radius:50%;display:flex;justify-content:center;align-items:center;flex-direction:column;text-align:center;transform:rotate(14deg);background:#fff3c5;color:#332549;box-shadow:0 9px 0 rgba(45,26,80,.15);font-size:13px;font-weight:930;letter-spacing:-.07em;line-height:.92}
+    .visual-stamp span{margin-top:3px;font-size:20px;color:#8256ed}
+    .visual-sticker{position:absolute;z-index:5;padding:17px 24px;border:2px solid #2b2241;border-radius:12px;transform:rotate(8deg);font-size:15px;line-height:.95;letter-spacing:-.05em;font-weight:890;box-shadow:7px 7px 0 #2b2241}
+    .sticker-mint{background:#c1fbb8;left:0;top:120px;transform:rotate(-10deg);animation:sticker-float 7s ease-in-out infinite alternate}
+    .sticker-peach{background:#ffb8ae;right:16px;bottom:46px;transform:rotate(11deg);animation:sticker-float 9s ease-in-out infinite alternate-reverse}
+    @keyframes sticker-float{to{translate:0 -10px}}
+    @keyframes sigil-spin{to{transform:rotate(331deg)}}
+    @keyframes window-enter{from{opacity:0;transform:rotate(-12deg) translateY(35px)}to{opacity:1;transform:rotate(-6deg)}}
+    .hero-bottom{display:flex;justify-content:space-between;padding:19px 4px 0;color:#79768a;font-size:10px;letter-spacing:.15em;font-weight:760}
+    .scroll-cue{display:none}
+    section{padding:88px 0;scroll-margin-top:92px}
+    #about{padding-top:86px}#projects{padding-top:70px;padding-bottom:85px}#stack{padding-top:80px;padding-bottom:75px}#radar{padding-top:80px;padding-bottom:70px}#elsewhere{padding-top:70px}
+    .section-head{grid-template-columns:165px minmax(0,1fr);gap:28px;align-items:start;margin-bottom:28px}
+    .kicker{padding-top:13px;color:#665b7e;font-size:11px;font-weight:840;letter-spacing:.13em}
+    .section-title{color:#242036;max-width:840px;font-size:clamp(2.35rem,4.1vw,3.7rem);font-weight:830;line-height:1.05;letter-spacing:-.06em}
+    .section-title::selection{background:#fcbca6}
+    .card{border:1px solid rgba(33,28,59,.13);border-radius:24px;background:#fffdfa;color:#241f34;backdrop-filter:none;box-shadow:0 10px 27px rgba(52,43,76,.075);padding:27px}
+    .card::after{background:radial-gradient(420px circle at var(--cx) var(--cy),rgba(115,80,220,.10),transparent 62%)}
+    .card h3{letter-spacing:-.055em;color:inherit;font-weight:830}
+    .card p{color:#52556a}
+    .bio,.interests{min-height:270px}
+    .bio{background:#fff7e9;border-color:#e7d9c9;position:relative}
+    .bio::before{content:'✳';position:absolute;right:25px;top:12px;color:#dcbf79;font-size:40px}
+    .bio p+p{margin-top:14px}
+    .interests{background:#dff4e6;border-color:#bee7d1}
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{background:rgba(255,255,255,.72);border:1px solid rgba(39,89,68,.16);color:#264b3d;font-weight:670}
+    .project-grid{gap:16px}
+    .project{position:relative;min-height:300px;padding:31px 32px;border:1px solid rgba(35,28,62,.11);border-radius:28px;box-shadow:0 14px 30px rgba(46,36,77,.10);overflow:hidden;transform-origin:center center;transition:transform .3s cubic-bezier(.15,.8,.3,1),box-shadow .3s,border-color .3s}
+    .project:hover{transform:translateY(-8px) rotate(-.35deg);box-shadow:0 24px 48px rgba(42,30,67,.16);background:unset;border-color:rgba(35,28,62,.16)}
+    .project:nth-child(1){background:#cabaff}.project:nth-child(2){background:#b6ebdb}.project:nth-child(3){background:#ffd6c4}.project:nth-child(4){background:#e8ed9d}
+    .project::before{content:'';position:absolute;right:-35px;bottom:-87px;width:250px;height:250px;border-radius:36%;border:40px solid rgba(34,24,76,.12);transform:rotate(-19deg);pointer-events:none;transition:transform .8s cubic-bezier(.15,.8,.3,1)}
+    .project:nth-child(2)::before{border-radius:50%;transform:rotate(18deg)}
+    .project:nth-child(3)::before{border-radius:20%;transform:rotate(42deg)}
+    .project:nth-child(4)::before{border-radius:50% 20% 42% 17%}
+    .project:hover::before{transform:rotate(35deg) scale(1.11)}
+    .project::after{content:'';position:absolute;width:140px;height:140px;right:30px;top:30px;opacity:.55;border-radius:50%;background:linear-gradient(140deg,rgba(255,255,255,.5),rgba(255,255,255,0));pointer-events:none}
+    .project small{display:inline-block;margin-bottom:13px;padding:7px 9px;border-radius:999px;background:rgba(255,255,255,.52);color:#33254a;font-size:10px;font-weight:770;letter-spacing:.06em}
+    .project h3{max-width:370px;font-size:clamp(1.7rem,2.4vw,2.2rem);color:#281f3f;line-height:1.08;position:relative;z-index:2}
+    .project p{max-width:410px;color:#3f3950;font-size:14px;line-height:1.59;position:relative;z-index:2}
+    .project .arrow{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#292042;color:#fff;font-size:22px;line-height:1;z-index:2}
+    .project:hover .arrow{color:#baffaf;transform:rotate(45deg)}
+    #stack{position:relative}
+    .daily-grid,.radar-grid{gap:13px}
+    .tool-card{min-height:200px;background:#fffdfa;border-color:#dedbd7}
+    .tool-card:hover{background:#fff;border-color:#cec2e1;box-shadow:0 18px 37px rgba(45,30,75,.14);transform:translateY(-6px)}
+    .tool-mark{color:#30244d;background:#e8dcff;border-color:rgba(49,40,79,.13);box-shadow:none}
+    .tool-card:nth-child(4n+2) .tool-mark{background:#cbefdc}.tool-card:nth-child(4n+3) .tool-mark{background:#ffdcce}.tool-card:nth-child(4n+4) .tool-mark{background:#ecf5b9}
+    .tool-type,.repo{color:#7e708c}
+    .tool-arrow,.radar-arrow{color:#635a74}
+    .radar-intro{color:#635f6c}
+    .radar-card{min-height:210px;background:#25213f;color:#f8f5ff;border-color:#322e4e}
+    .radar-card h3{color:#fff}
+    .radar-card p{color:#c4bfd2}
+    .radar-card .repo{color:#baaee1}
+    .radar-card:hover{background:#3a315b;border-color:#534677;transform:translateY(-7px);box-shadow:0 20px 42px rgba(50,36,73,.21)}
+    .repo-mark{color:#d4ffad}
+    .social{min-height:112px;background:#fff6e4;border-color:#e7dacc;font-size:21px;font-weight:810;letter-spacing:-.04em}
+    .social:nth-child(2){background:#e1e3ff;border-color:#cbd0eb}.social:nth-child(3){background:#c8eddd;border-color:#b2ddcb}
+    .social:hover{background:#fff;border-color:#ad9fbf;box-shadow:0 17px 38px rgba(49,34,82,.16);transform:translateY(-7px)}
+    .social span:last-child{font-size:22px;color:#312447}
+    .tip-section{padding:22px 0 10px}
+    .tip-card{padding:32px 35px;background:#251e42;border:1px solid #31274f;color:#fff;box-shadow:0 17px 38px rgba(44,33,80,.15)}
+    .tip-card h3{color:#fff}
+    .tip-label{color:#c3ff9e}.tip-intro p{color:#c7c0d7}
+    .tip-methods{border-color:rgba(255,255,255,.19)}
+    .tip-row:last-child{border-color:rgba(255,255,255,.20)}
+    .tip-badge{color:#231e41;background:#d0ffa6;border:0}
+    .tip-name{color:#fff}.tip-address{color:#cdc5de}
+    .tip-btn{color:#fff;border-color:rgba(255,255,255,.23);background:rgba(255,255,255,.06)}
+    .tip-btn:hover{background:#d4ffac;border-color:#d4ffac;color:#20172f}
+    footer{color:#80778d}
+    .qr-modal{background:rgba(19,16,35,.80)}
+    .qr-dialog{background:#241c40;border:1px solid #54436b}
+    .qr-head h3{color:#fff}
+    .qr-address{color:#dbd4e5}
+    .qr-note{color:#b2aac2}
+    .motion [data-reveal="card"]{transform:translateY(42px) scale(.98);filter:blur(5px)}
+    .motion [data-reveal="title"]{transform:translateY(37px);filter:blur(5px)}
+    .motion [data-reveal="tool"],.motion [data-reveal="radar"]{transform:translateY(25px) scale(.99);filter:blur(3px)}
+    :focus-visible{outline:3px solid #8050ec;outline-offset:4px}
+    /* Block centering from old hero and intro animations must not displace nav or panels */
+    .hero-shell,.hero-bottom{width:100%}
+    nav.intro{animation:none!important;opacity:1!important;filter:none!important;clip-path:none!important;transform:translateX(-50%)!important}
+    @media(max-width:1120px){
+      .hero-inner{padding:52px 10px 56px 42px} .hero-visual{padding-right:25px}.visual-stamp{width:95px;height:95px;font-size:11px;right:13px}.visual-sticker{font-size:12px;padding:13px 17px}.sticker-mint{left:1px}
+      h1{font-size:clamp(3.25rem,6vw,5.3rem)}
+      .tip-row{grid-template-columns:1fr;gap:10px}.tip-actions{padding-left:52px}
+    }
+    @media(max-width:900px){
+      main{width:min(calc(100% - 32px),var(--max))}
+      .hero-shell{grid-template-columns:1fr;min-height:auto}
+      .hero-inner{padding:70px 58px 16px}
+      .hero-copy{max-width:620px}
+      h1{font-size:clamp(3.5rem,8vw,5.8rem)}
+      .hero-visual{min-height:480px;max-height:520px;padding:14px 85px 60px}
+      .hero-visual::before{left:21%;top:-12%}
+      .visual-window{width:min(100%,450px);min-height:404px;transform:rotate(-4deg)}
+      .visual-sigil{height:165px;width:165px}.sigil-core{inset:53px}
+      .visual-stamp{right:18%;top:4px}
+      .sticker-mint{left:13%;top:45px}.sticker-peach{right:14%;bottom:34px}
+      .section-head{grid-template-columns:1fr;gap:12px}.kicker{padding-top:0}
+    }
+    @media(max-width:650px){
+      nav,nav.compact{top:9px;width:calc(100% - 20px);padding:8px 11px 8px 15px;border-radius:18px}
+      .brand{font-size:15px}
+      .nav-links a{display:none!important;font-size:11px;padding:8px 7px}
+      .nav-links a:nth-child(1),.nav-links a:nth-child(2),.nav-links a:nth-child(5){display:inline-flex!important}
+      .hero{padding-top:82px}
+      main{width:min(calc(100% - 20px),var(--max))}
+      .hero-shell{border-radius:27px}
+      .hero-inner{padding:44px 27px 10px}
+      .hero-overline{font-size:9px;gap:8px;margin-bottom:22px}
+      .hero-mark{width:30px;height:30px;font-size:20px}
+      h1{font-size:clamp(2.55rem,11.2vw,4.1rem);letter-spacing:-.07em}
+      .hero-copy{font-size:.98rem}
+      .hero-availability{font-size:11px;align-items:flex-start;margin-top:23px}
+      .hero-visual{padding:4px 25px 53px;min-height:390px;max-height:none}
+      .hero-visual::before{width:560px;height:560px;left:3%;top:-7%}
+      .visual-window{width:min(100%,340px);min-height:345px;border-radius:22px;transform:rotate(-4deg)}
+      .visual-window-head{padding:13px 14px;font-size:8px}
+      .visual-center{padding:8px 8px}
+      .visual-sigil{width:125px;height:125px;margin-bottom:4px}
+      .sigil-ring{inset:9px}.sigil-two{inset:19px}.sigil-three{inset:29px}.sigil-core{inset:41px;font-size:29px;border-radius:12px}
+      .visual-phrase{font-size:20px;margin-top:5px}.visual-category{font-size:9px}
+      .visual-tabs{padding:10px 8px 12px;gap:4px}.visual-tab{font-size:9px;padding:7px}
+      .visual-stamp{right:0;top:0;width:70px;height:70px;font-size:8px;padding:9px}.visual-stamp span{font-size:14px}
+      .visual-sticker{font-size:9px;padding:9px 11px;border-width:1px;box-shadow:4px 4px 0 #2b2241}
+      .sticker-mint{left:0;top:24px}.sticker-peach{right:0;bottom:26px}
+      .hero-bottom{padding:14px 4px 0;font-size:8px;gap:14px}
+      section{padding:61px 0}
+      .section-title{font-size:clamp(2rem,9.5vw,3.2rem)}
+      .bio,.interests{min-height:0}
+      .card{padding:22px}
+      .project{min-height:265px;padding:25px}
+      .project h3{font-size:1.8rem}
+      .daily-grid,.radar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .tool-card,.radar-card{min-height:175px}
+      .tip-row{grid-template-columns:1fr}.tip-actions{padding-left:52px}
+      .tip-card{padding:25px 22px}
+    }
+    @media(max-width:430px){
+      .nav-links a:nth-child(1){display:none!important}
+      .hero-inner{padding:38px 23px 12px}
+      h1{font-size:clamp(2.45rem,11.5vw,3.6rem)}
+      .hero-meta{gap:5px}.hero-meta span{font-size:10px;padding:5px 7px}
+      .hero-visual{padding:10px 22px 44px;min-height:365px}
+      .visual-window{min-height:330px}
+      .visual-stamp{right:-5px}
+      .sticker-mint{left:-6px}
+      .daily-grid,.radar-grid{grid-template-columns:1fr}
+      .hero-bottom span:first-child{max-width:140px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+      .visual-window{transform:rotate(-4deg)}
+      .motion [data-reveal],.intro{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}
+    }
+
+    /* V3 polish - consistent rounded corners, soft surfaces and purposeful motion */
+    .card{
+      border-radius:24px;
+      box-shadow:0 9px 24px rgba(47,36,74,.075);
+      transition:box-shadow .3s ease,border-color .3s ease,background-color .3s ease,transform .35s cubic-bezier(.2,.78,.22,1);
+    }
+    .project{
+      border-radius:28px;
+      box-shadow:0 12px 25px rgba(45,34,72,.095);
+    }
+    .project:hover,
+    .project:focus-visible{
+      box-shadow:0 24px 44px rgba(44,33,75,.19);
+    }
+    .tool-card:hover,.tool-card:focus-visible{
+      box-shadow:0 16px 32px rgba(43,32,78,.12);
+    }
+    .radar-card:hover,.radar-card:focus-visible{
+      box-shadow:0 19px 38px rgba(37,28,69,.20);
+    }
+    .social:hover,.social:focus-visible{
+      box-shadow:0 17px 34px rgba(42,30,70,.13);
+    }
+    .tip-card{box-shadow:0 16px 34px rgba(43,31,77,.12)}
+    /* Rounded keyboard focus, without browser-dependent square outlines. */
+    a.card:focus-visible{
+      outline:none;
+      box-shadow:0 0 0 3px #7854dc,0 15px 35px rgba(42,30,71,.16);
+    }
+    /* Revealed cards should still respond to hover and keyboard focus. */
+    .motion .project.visible:is(:hover,:focus-visible){transform:translateY(-8px) rotate(-.35deg)}
+    .motion .tool-card.visible:is(:hover,:focus-visible){transform:translateY(-6px)}
+    .motion .radar-card.visible:is(:hover,:focus-visible){transform:translateY(-7px)}
+    .motion .social.visible:is(:hover,:focus-visible){transform:translateY(-7px)}
+    /* 01 / About - a small acknowledgement, not a looping distraction. */
+    #about .bio::before{
+      display:block;transform-origin:center;
+      transition:transform .65s cubic-bezier(.16,.78,.2,1),color .35s ease;
+    }
+    #about .bio:hover::before{transform:rotate(32deg) scale(1.18);color:#a781ed}
+    #about .interests .chip{
+      transition:transform .22s ease,background-color .22s ease,border-color .22s ease;
+    }
+    #about .interests .chip:hover{
+      transform:translateY(-3px);
+      background:#efffd3;
+      border-color:rgba(64,116,75,.36);
+    }
+    /* 03 / Stack - tool marks briefly animate on pointer or focus. */
+    .tool-mark{transition:transform .35s cubic-bezier(.2,.8,.25,1),background-color .3s ease,border-color .3s ease}
+    .tool-mark svg{transform-origin:center;transition:transform .28s ease}
+    .tool-card:is(:hover,:focus-visible) .tool-mark{
+      transform:translateY(-3px) rotate(-4deg);
+      border-color:rgba(65,43,111,.25);
+    }
+    @keyframes stack-mark-hello{
+      0%,100%{transform:scale(1) rotate(0)}
+      40%{transform:scale(1.14) rotate(-11deg)}
+      72%{transform:scale(1.05) rotate(5deg)}
+    }
+    .tool-card:is(:hover,:focus-visible) .tool-mark svg{
+      animation:stack-mark-hello .7s cubic-bezier(.17,.8,.23,1) both;
+    }
+    .tool-card:is(:hover,:focus-visible) .tool-arrow{transform:translate(5px,-5px);color:#5f41ae}
+    /* 04 / Radar - source glyph acknowledges the hover and arrow follows. */
+    .repo-mark{transition:transform .3s cubic-bezier(.2,.8,.2,1),background-color .3s,color .3s}
+    .repo-mark svg{transform-origin:center;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+    .radar-card:is(:hover,:focus-visible) .repo-mark{
+      transform:translateY(-3px) rotate(5deg);
+      color:#ceffa5;
+      background:rgba(218,255,166,.10);
+    }
+    .radar-card:is(:hover,:focus-visible) .repo-mark svg{transform:rotate(-12deg) scale(1.14)}
+    .radar-card .radar-arrow{color:#c0b5d9}
+    .radar-card:is(:hover,:focus-visible) .radar-arrow{
+      transform:translate(5px,-5px);
+      color:#ceffa5;
+    }
+    /* 05 / Elsewhere - small colored arrow tiles, lifted on interaction. */
+    .social > span:first-child{transition:transform .28s ease}
+    .social > span:last-child{
+      display:inline-grid;place-items:center;flex:0 0 auto;
+      width:43px;height:43px;border-radius:13px;
+      background:rgba(42,30,76,.09);
+      transform:rotate(-7deg);
+      transition:transform .32s cubic-bezier(.16,.78,.2,1),background-color .28s ease,color .28s ease;
+    }
+    .social:nth-child(2) > span:last-child{background:rgba(101,87,204,.12)}
+    .social:nth-child(3) > span:last-child{background:rgba(24,139,107,.12)}
+    .social:nth-child(4) > span:last-child{background:rgba(255,178,137,.16)}
+    .social:is(:hover,:focus-visible) > span:first-child{transform:translateX(4px)}
+    .social:is(:hover,:focus-visible) > span:last-child{
+      transform:translate(4px,-4px) rotate(0deg);
+      background:#292042;color:#d5ffaa;
+    }
+    @media (prefers-reduced-motion:reduce){
+      .tool-card:is(:hover,:focus-visible) .tool-mark svg{animation:none!important}
+      #about .bio:hover::before,.social:is(:hover,:focus-visible) > span:last-child,
+      .motion .project.visible:is(:hover,:focus-visible),
+      .motion .tool-card.visible:is(:hover,:focus-visible),
+      .motion .radar-card.visible:is(:hover,:focus-visible),
+      .motion .social.visible:is(:hover,:focus-visible){transform:none!important}
+    }
+
+    /* v3.2: soft rounded card depth in every state (no offset square backplates). */
+    #projects .project,
+    #stack .tool-card,
+    #radar .radar-card,
+    #elsewhere .social{
+      border-radius:24px;
+      box-shadow:0 12px 28px rgba(44,34,74,.09);
+      isolation:isolate;
+    }
+    #projects .project{border-radius:28px;box-shadow:0 13px 30px rgba(43,33,76,.10)}
+    #projects .project:is(:hover,:focus-visible){box-shadow:0 25px 50px rgba(43,33,76,.17)}
+    #stack .tool-card:is(:hover,:focus-visible){box-shadow:0 17px 35px rgba(43,33,76,.14)}
+    #radar .radar-card:is(:hover,:focus-visible){box-shadow:0 19px 38px rgba(43,33,76,.19)}
+    #elsewhere .social:is(:hover,:focus-visible){box-shadow:0 17px 36px rgba(43,33,76,.14)}
+    #about .card{box-shadow:0 12px 28px rgba(44,34,74,.09)}
+    #projects .project:focus-visible,
+    #stack .tool-card:focus-visible,
+    #radar .radar-card:focus-visible,
+    #elsewhere .social:focus-visible{
+      outline:none;
+      box-shadow:0 0 0 3px #7854dc,0 16px 34px rgba(43,33,76,.17);
+    }
+    /* Rounded internals remain clipped inside project cards even during motion. */
+    #projects .project{overflow:hidden}
+    .mark-opengym svg{stroke-width:1.8}
   </style>
 </head>
 <body>
@@ -195,13 +552,37 @@
 
   <main id="top">
     <header class="hero">
-      <div class="hero-inner">
-        <h1 class="gradient-text"><span class="hero-line intro i2">More control.</span><span class="hero-line intro i3">Less platform dependence.</span></h1>
-        <p class="hero-copy intro i4">I help people understand and troubleshoot Web3 products. I also build small tools for things I actually use, with a focus on privacy, self-hosting and keeping more of my digital life under my own control.</p>
-        <div class="hero-meta intro i5" aria-label="Interests"><span>Web3</span><span>Privacy</span><span>Self-hosting</span><span>Open source</span></div>
-        <div class="hero-actions intro i6"><a class="btn primary" href="https://t.me/inchigor" target="_blank" rel="noreferrer">Open to remote support roles ↗</a><a class="btn" href="#projects">Selected projects ↓</a></div>
-        <div class="scroll-cue intro i6">scroll to explore</div>
+      <div class="hero-shell">
+        <div class="hero-inner">
+          <div class="hero-overline intro i1"><span class="hero-mark">i.</span><span>Web3 support / privacy / self-hosting</span></div>
+          <h1><span class="hero-line intro i2">Less noise.</span><span class="hero-line intro i3">More <em>control.</em></span></h1>
+          <p class="hero-copy intro i4">I help people get more from Web3 products, and build small tools to make everyday digital life more private, independent and useful.</p>
+          <div class="hero-meta intro i5" aria-label="Interests"><span>Web3 support</span><span>Privacy</span><span>Self-hosting</span><span>Open source</span></div>
+          <div class="hero-actions intro i6"><a class="btn primary" href="#projects">Explore projects <span aria-hidden="true">↗</span></a><a class="btn secondary" href="https://t.me/inchigor" target="_blank" rel="noreferrer">Get in touch <span aria-hidden="true">↗</span></a></div>
+          <div class="hero-availability intro i6"><span class="availability-dot"></span><span>Open to remote technical &amp; product support roles</span></div>
+        </div>
+        <div class="hero-visual" aria-label="Interactive illustration of the things I care about: privacy, self-hosting and open source">
+          <div class="visual-stamp">INDIE<br>BY<br>DESIGN<span>✳</span></div>
+          <div class="visual-blob visual-blob-a" aria-hidden="true"></div>
+          <div class="visual-blob visual-blob-b" aria-hidden="true"></div>
+          <div class="visual-window" id="visual-window" data-viz-state="privacy">
+            <div class="visual-window-head"><div class="visual-dots"><i></i><i></i><i></i></div><span>YOUR SPACE / YOUR RULES</span><span>↗</span></div>
+            <div class="visual-center">
+              <div class="visual-sigil" aria-hidden="true"><div class="sigil-ring sigil-one"></div><div class="sigil-ring sigil-two"></div><div class="sigil-ring sigil-three"></div><div class="sigil-core">i.</div></div>
+              <div class="visual-category" id="visual-category">01 / PRIVACY</div>
+              <div class="visual-phrase" id="visual-phrase">Keep what matters <span>yours.</span></div>
+            </div>
+            <div class="visual-tabs" aria-label="Explore interests">
+              <button type="button" class="visual-tab active" data-viz-mode="privacy" aria-pressed="true">Privacy</button>
+              <button type="button" class="visual-tab" data-viz-mode="hosting" aria-pressed="false">Self-hosting</button>
+              <button type="button" class="visual-tab" data-viz-mode="open" aria-pressed="false">Open source</button>
+            </div>
+          </div>
+          <div class="visual-sticker sticker-mint" aria-hidden="true">OWN THE<br>STACK ↗</div>
+          <div class="visual-sticker sticker-peach" aria-hidden="true">SMALL<br>TOOLS ✳</div>
+        </div>
       </div>
+      <div class="hero-bottom" aria-hidden="true"><span>INCHIGOR.COM / PERSONAL CORNER OF THE WEB</span><span>SCROLL TO EXPLORE ↓</span></div>
     </header>
 
     <section id="about">
@@ -212,7 +593,7 @@
       <div class="about-grid">
         <article class="card bio" data-reveal="card" style="--delay:250ms">
           <h3>What I do</h3>
-          <p>Technical and product support specialist with experience at 1inch Labs (2021-2026) and Poloniex (2019-2021). My work has included customer support and community management across exchanges and DeFi. I am looking for a remote Technical, Product or Customer Support role.</p>
+          <p>Technical and product support specialist with experience at 1inch Labs (2021-2026) and Poloniex (2019-2021). My background spans troubleshooting, customer support and community management across exchanges and DeFi. I am open to remote Technical, Product or Customer Support roles.</p>
           <p>Outside work, I spend probably too much time experimenting with privacy, self-hosting, open source and small tools that make my digital life a little more mine.</p>
         </article>
         <article class="card interests" data-reveal="card" style="--delay:430ms">
@@ -265,9 +646,9 @@
           <div class="tool-top"><div><span class="tool-type">Identity</span><h3>Proton Pass</h3></div><div class="tool-mark mark-proton" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.474 17.75V24h4.401v-5.979c0-.582.232-1.14.645-1.551a2.204 2.204 0 0 1 1.556-.643h4.513a7.955 7.955 0 0 0 5.612-2.318 7.907 7.907 0 0 0 2.325-5.595 7.91 7.91 0 0 0-2.325-5.596A7.958 7.958 0 0 0 13.587 0H2.474v7.812h4.401V4.129h6.416c.995 0 1.951.394 2.656 1.097.704.7 1.1 1.653 1.101 2.646a3.742 3.742 0 0 1-1.101 2.648 3.766 3.766 0 0 1-2.656 1.097H8.627a6.158 6.158 0 0 0-4.352 1.795 6.133 6.133 0 0 0-1.801 4.338Z"/></svg></div></div>
           <p>Passwords, passkeys and aliases.</p><span class="tool-arrow">↗</span>
         </a>
-        <a class="card tool-card" data-reveal="tool" style="--delay:390ms" href="https://search.inchigor.com/" target="_blank" rel="noreferrer">
-          <div class="tool-top"><div><span class="tool-type">Search</span><h3>SearXNG</h3></div><div class="tool-mark mark-searx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m13.716 17.261 6.873 6.582L24 20.282l-6.824-6.536a9.11 9.11 0 0 0 1.143-4.43c0-5.055-4.105-9.159-9.16-9.159S0 4.261 0 9.316c0 5.055 4.104 9.159 9.159 9.159a9.11 9.11 0 0 0 4.557-1.214ZM9.159 2.773a6.546 6.546 0 0 1 6.543 6.543 6.545 6.545 0 0 1-6.543 6.542 6.545 6.545 0 0 1-6.542-6.542 6.545 6.545 0 0 1 6.542-6.543ZM7.26 5.713a4.065 4.065 0 0 1 4.744.747 4.064 4.064 0 0 1 .707 4.749l1.157.611a5.376 5.376 0 0 0-.935-6.282 5.377 5.377 0 0 0-6.274-.987l.601 1.162Z"/></svg></div></div>
-          <p>My self-hosted metasearch.</p><span class="tool-arrow">↗</span>
+        <a class="card tool-card" data-reveal="tool" style="--delay:390ms" href="https://github.com/DuarteSantos8/openGym" target="_blank" rel="noreferrer">
+          <div class="tool-top"><div><span class="tool-type">Fitness</span><h3>openGym</h3></div><div class="tool-mark mark-opengym" aria-hidden="true"><svg class="stroke" viewBox="0 0 24 24"><rect x="2" y="8" width="4" height="8" rx="1"/><rect x="6" y="6" width="4" height="12" rx="1"/><path d="M10 12h4"/><rect x="14" y="6" width="4" height="12" rx="1"/><rect x="18" y="8" width="4" height="8" rx="1"/></svg></div></div>
+          <p>Self-hosted workout plans, training logs and progress.</p><span class="tool-arrow">↗</span>
         </a>
         <a class="card tool-card" data-reveal="tool" style="--delay:180ms" href="https://obsidian.md/" target="_blank" rel="noreferrer">
           <div class="tool-top"><div><span class="tool-type">Notes</span><h3>Obsidian</h3></div><div class="tool-mark mark-obsidian" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.355 18.538a68.967 68.959 0 0 0 1.858-2.954.81.81 0 0 0-.062-.9c-.516-.685-1.504-2.075-2.042-3.362-.553-1.321-.636-3.375-.64-4.377a1.707 1.707 0 0 0-.358-1.05l-3.198-4.064a3.744 3.744 0 0 1-.076.543c-.106.503-.307 1.004-.536 1.5-.134.29-.29.6-.446.914l-.31.626c-.516 1.068-.997 2.227-1.132 3.59-.124 1.26.046 2.73.815 4.481.128.011.257.025.386.044a6.363 6.363 0 0 1 3.326 1.505c.916.79 1.744 1.922 2.415 3.5zM8.199 22.569c.073.012.146.02.22.02.78.024 2.095.092 3.16.29.87.16 2.593.64 4.01 1.055 1.083.316 2.198-.548 2.355-1.664.114-.814.33-1.735.725-2.58l-.01.005c-.67-1.87-1.522-3.078-2.416-3.849a5.295 5.295 0 0 0-2.778-1.257c-1.54-.216-2.952.19-3.84.45.532 2.218.368 4.829-1.425 7.531zM5.533 9.938c-.023.1-.056.197-.098.29L2.82 16.059a1.602 1.602 0 0 0 .313 1.772l4.116 4.24c2.103-3.101 1.796-6.02.836-8.3-.728-1.73-1.832-3.081-2.55-3.831zM9.32 14.01c.615-.183 1.606-.465 2.745-.534-.683-1.725-.848-3.233-.716-4.577.154-1.552.7-2.847 1.235-3.95.113-.235.223-.454.328-.664.149-.297.288-.577.419-.86.217-.47.379-.885.46-1.27.08-.38.08-.72-.014-1.043-.095-.325-.297-.675-.68-1.06a1.6 1.6 0 0 0-1.475.36l-4.95 4.452a1.602 1.602 0 0 0-.513.952l-.427 2.83c.672.59 2.328 2.316 3.335 4.711.09.21.175.43.253.653z"/></svg></div></div>
@@ -291,21 +672,21 @@
     <section id="radar">
       <div class="section-head">
         <div class="kicker" data-reveal="kicker" style="--delay:0ms">04 / Radar</div>
-        <h2 class="section-title" data-reveal="title" style="--delay:110ms">A few things on my radar.</h2>
+        <h2 class="section-title" data-reveal="title" style="--delay:110ms">Tools behind the setup.</h2>
       </div>
-      <p class="radar-intro" data-reveal="radar" style="--delay:170ms">Open-source projects I am watching, testing or simply curious about right now.</p>
+      <p class="radar-intro" data-reveal="radar" style="--delay:170ms">A mix of things I use and tools I keep an eye on, from personal finance to the VPS behind this site.</p>
       <div class="radar-grid">
-        <a class="card radar-card" data-reveal="radar" style="--delay:220ms" href="https://github.com/steipete/CodexBar" target="_blank" rel="noreferrer">
-          <div class="radar-top"><div><span class="repo">steipete/CodexBar</span><h3>CodexBar</h3></div><div class="repo-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="9" r="2"/><circle cx="6" cy="19" r="2"/><path d="M6 7v10M8 7c4 0 4 4 8 4"/></svg></div></div><p>Menu-bar usage stats for Codex and Claude Code.</p><span class="radar-arrow">↗</span>
+        <a class="card radar-card" data-reveal="radar" style="--delay:220ms" href="https://github.com/we-promise/sure" target="_blank" rel="noreferrer">
+          <div class="radar-top"><div><span class="repo">we-promise/sure</span><h3>Sure</h3></div><div class="repo-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M7 15l3-3 3 2 4-5M7 9h.01"/></svg></div></div><p>Self-hosted personal finance to keep everyday spending and accounts in order.</p><span class="radar-arrow">↗</span>
         </a>
-        <a class="card radar-card" data-reveal="radar" style="--delay:290ms" href="https://github.com/topgrade-rs/topgrade" target="_blank" rel="noreferrer">
-          <div class="radar-top"><div><span class="repo">topgrade-rs/topgrade</span><h3>topgrade</h3></div><div class="repo-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="9" r="2"/><circle cx="6" cy="19" r="2"/><path d="M6 7v10M8 7c4 0 4 4 8 4"/></svg></div></div><p>One command for keeping most of my toolchain up to date.</p><span class="radar-arrow">↗</span>
+        <a class="card radar-card" data-reveal="radar" style="--delay:290ms" href="https://hostvds.com/?affiliate_uuid=eae39da2-607d-4992-b7a8-7f5068ff5d32" target="_blank" rel="noopener noreferrer sponsored">
+          <div class="radar-top"><div><span class="repo">hostvds.com · referral</span><h3>HostVDS</h3></div><div class="repo-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="8" rx="2"/><rect x="4" y="13" width="16" height="8" rx="2"/><path d="M8 7h.01M8 17h.01M12 7h5M12 17h5"/></svg></div></div><p>The VPS provider behind this site and several of my self-hosted services.</p><span class="radar-arrow">↗</span>
         </a>
-        <a class="card radar-card" data-reveal="radar" style="--delay:360ms" href="https://github.com/amnezia-vpn/amnezia-client" target="_blank" rel="noreferrer">
-          <div class="radar-top"><div><span class="repo">amnezia-vpn/amnezia-client</span><h3>amnezia-client</h3></div><div class="repo-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="9" r="2"/><circle cx="6" cy="19" r="2"/><path d="M6 7v10M8 7c4 0 4 4 8 4"/></svg></div></div><p>An open-source VPN client I have used and tested.</p><span class="radar-arrow">↗</span>
+        <a class="card radar-card" data-reveal="radar" style="--delay:360ms" href="https://github.com/wg-easy/wg-easy" target="_blank" rel="noreferrer">
+          <div class="radar-top"><div><span class="repo">wg-easy/wg-easy</span><h3>WG-Easy</h3></div><div class="repo-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 20 6v6c0 5-3.5 8.4-8 10-4.5-1.6-8-5-8-10V6l8-4Z"/><path d="m9 12 2 2 4-4"/></svg></div></div><p>A friendly web interface for managing a self-hosted WireGuard setup.</p><span class="radar-arrow">↗</span>
         </a>
-        <a class="card radar-card" data-reveal="radar" style="--delay:430ms" href="https://github.com/ClusterM/wg-obfuscator" target="_blank" rel="noreferrer">
-          <div class="radar-top"><div><span class="repo">ClusterM/wg-obfuscator</span><h3>wg-obfuscator</h3></div><div class="repo-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="9" r="2"/><circle cx="6" cy="19" r="2"/><path d="M6 7v10M8 7c4 0 4 4 8 4"/></svg></div></div><p>Lightweight WireGuard obfuscation for restrictive networks.</p><span class="radar-arrow">↗</span>
+        <a class="card radar-card" data-reveal="radar" style="--delay:430ms" href="https://github.com/topgrade-rs/topgrade" target="_blank" rel="noreferrer">
+          <div class="radar-top"><div><span class="repo">topgrade-rs/topgrade</span><h3>topgrade</h3></div><div class="repo-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 19V5m-5 5 5-5 5 5"/><path d="M5 20h14"/></svg></div></div><p>A single command to keep much of a local toolchain up to date.</p><span class="radar-arrow">↗</span>
         </a>
       </div>
     </section>
@@ -317,6 +698,7 @@
       </div>
       <div class="links">
         <a class="card social" data-reveal="social" style="--delay:230ms" href="https://github.com/inchigor" target="_blank" rel="noreferrer"><span>GitHub</span><span>↗</span></a>
+        <a class="card social" data-reveal="social" style="--delay:290ms" href="https://www.linkedin.com/in/ihar-u-9659b2a7/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span>↗</span></a>
         <a class="card social" data-reveal="social" style="--delay:360ms" href="https://x.com/inchigor" target="_blank" rel="noreferrer"><span>X / Twitter</span><span>↗</span></a>
         <a class="card social" data-reveal="social" style="--delay:490ms" href="https://t.me/inchigor" target="_blank" rel="noreferrer"><span>Telegram</span><span>↗</span></a>
       </div>
@@ -416,6 +798,28 @@
     qrClose.addEventListener('click',closeQr);
     qrModal.addEventListener('click',(e)=>{if(e.target===qrModal)closeQr()});
     window.addEventListener('keydown',(e)=>{if(e.key==='Escape'&&qrModal.classList.contains('open'))closeQr()});
+
+    // Accessible lightweight visual switcher; no external assets or state storage.
+    const visualWindow=document.getElementById('visual-window');
+    const visualCategory=document.getElementById('visual-category');
+    const visualPhrase=document.getElementById('visual-phrase');
+    const visualModes={
+      privacy:{category:'01 / PRIVACY',phrase:'Keep what matters <span>yours.</span>'},
+      hosting:{category:'02 / SELF-HOSTING',phrase:'Run things <span>your way.</span>'},
+      open:{category:'03 / OPEN SOURCE',phrase:'Know what is <span>inside.</span>'}
+    };
+    document.querySelectorAll('[data-viz-mode]').forEach(button=>{
+      button.addEventListener('click',()=>{
+        const mode=button.dataset.vizMode;
+        if(!Object.hasOwn(visualModes,mode))return;
+        visualWindow.dataset.vizState=mode;
+        visualCategory.textContent=visualModes[mode].category;
+        visualPhrase.innerHTML=visualModes[mode].phrase;
+        document.querySelectorAll('[data-viz-mode]').forEach(tab=>{
+          const active=tab===button;tab.classList.toggle('active',active);tab.setAttribute('aria-pressed',String(active));
+        });
+      });
+    });
   </script>
 </body>
 </html>
