@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#efefe9">
+  <meta name="description" content="The Flow Notes privacy policy explains local storage and optional encrypted Google Drive synchronization.">
+  <link rel="canonical" href="https://inchigor.com/flow-notes/privacy/">
+  <link rel="icon" href="/flow-notes/icon.png" type="image/png">
+  <link rel="stylesheet" href="/flow-notes/site.css">
+  <title>Flow Notes privacy policy</title>
+</head>
+<body>
+  <nav class="topbar" aria-label="Site">
+    <a class="brand" href="/">inchigor</a>
+    <div class="nav-links">
+      <a href="/flow-notes/">Flow Notes</a>
+      <a href="/flow-notes/privacy/" aria-current="page">Privacy</a>
+      <a href="/flow-notes/terms/">Terms</a>
+    </div>
+  </nav>
+  <main>
+    <article class="document">
+      <h1>Flow Notes privacy policy</h1>
+      <h2>Local use</h2>
+      <p>Flow Notes stores notes, reminders, and settings on your device. It works offline and includes no analytics, telemetry, or advertising. Manually exported JSON contains readable note data. Store or share exports only where you want them to be available.</p>
+      <h2>Optional Google Drive synchronization</h2>
+      <p>When you turn on synchronization, Flow Notes uses the Google account you select and requests the <code>drive.appdata</code> permission. This lets Flow Notes read and write its own hidden application data in your Google Drive. Flow Notes uses this access to synchronize the vault between your devices. It encrypts note changes on your device before uploading them. Google Drive receives encrypted revisions and the file metadata needed to store and retrieve them. Flow Notes has no server that receives or decrypts note contents.</p>
+      <p>The recovery key remains on your devices unless you choose to copy or transfer it. On macOS, the recovery key and the Google refresh token are stored in macOS Keychain. On Android, the recovery key is protected by Android Keystore and Google Play services manages Google authorization. Flow Notes does not sell Google user data or use it for advertising. Its use of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+      <h2>Retention and deletion</h2>
+      <p>You can pause synchronization in Flow Notes. Pausing keeps the existing vault files in Google Drive. The vault retains encrypted revision history, including deletion records, to synchronize changes between devices. Deleting a note does not erase its earlier encrypted revisions from the vault. To remove the entire cloud copy, use Google Drive’s app management settings to delete Flow Notes’ hidden app data. You can also revoke access in your <a href="https://myaccount.google.com/connections">Google Account settings</a>. These Google settings do not delete the local notes or exports you keep on your devices.</p>
+      <p>For privacy questions, use the support contact listed on the Google consent screen. The project’s <a href="https://github.com/inchigor/flow-notes/issues">issue tracker</a> is public.</p>
+    </article>
+  </main>
+  <footer>
+    <a href="/flow-notes/privacy/">Privacy Policy</a>
+    <a href="/flow-notes/terms/">Terms of Use</a>
+    <a href="https://github.com/inchigor/flow-notes">Source code</a>
+  </footer>
+</body>
+</html>
