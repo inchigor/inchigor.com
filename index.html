@@ -537,6 +537,29 @@
     /* Rounded internals remain clipped inside project cards even during motion. */
     #projects .project{overflow:hidden}
     .mark-opengym svg{stroke-width:1.8}
+
+    #projects a.project{cursor:pointer;height:100%}
+    #projects a.project :is(.project-icon,.arrow){pointer-events:none}
+    #projects .project.featured{min-height:290px}
+    #projects .featured .project-icon{display:block;width:48px;height:48px;border-radius:12px;margin-bottom:15px}
+    #projects .featured h3{font-size:clamp(2rem,4vw,3rem);margin-bottom:8px}
+    #projects .featured small{margin-bottom:10px}
+    #projects .flow-project{background:#cabaff}
+    #projects .pill-project{background:#b6ebdb}
+    #projects .project-secondary{grid-column:span 4;min-height:216px}
+    #projects .project-secondary h3{font-size:clamp(1.37rem,2vw,1.8rem)}
+    #projects .project-secondary:nth-child(3){background:#b6ebdb}
+    #projects .project-secondary:nth-child(4){background:#ffd6c4}
+    #projects .project-secondary:nth-child(5){background:#e8ed9d}
+    @media(max-width:760px){#projects .project-secondary{grid-column:span 12;min-height:175px}}
+    @media(prefers-color-scheme:dark){
+      #projects .flow-project{background:#463664}
+      #projects .pill-project{background:#234e42}
+      #projects .featured :is(h3,p){color:#f5eefc}
+      #projects .featured small{background:rgba(255,255,255,.13);color:#f5eefc}
+      #projects .featured::before{border-color:rgba(255,255,255,.1)}
+      #projects .featured::after{opacity:.17}
+    }
   </style>
 </head>
 <body>
@@ -613,16 +636,31 @@
         <h2 class="section-title" data-reveal="title" style="--delay:110ms">Small tools I built for myself.</h2>
       </div>
       <div class="project-grid">
-        <a class="card project" data-reveal="card" style="--delay:220ms" href="https://github.com/inchigor/flow-notes" target="_blank" rel="noreferrer">
-          <div><small>macOS app</small><h3>Flow Notes</h3><p>Local-first macOS notes app with a chat-like flow for sending quick notes, reminders, and thoughts to yourself.</p></div><div class="arrow">↗</div>
+        <a class="card project featured flow-project" data-reveal="card" style="--delay:220ms" href="/flow-notes/">
+          <div>
+            <img class="project-icon" src="/flow-notes/icon.png" width="48" height="48" alt="">
+            <small>macOS · Android</small>
+            <h3>Flow Notes</h3>
+            <p>A private timeline for notes and reminders, with optional encrypted sync across your devices.</p>
+          </div>
+          <div class="arrow" aria-hidden="true">→</div>
         </a>
-        <a class="card project" data-reveal="card" style="--delay:330ms" href="https://github.com/inchigor/crypto-portfolio" target="_blank" rel="noreferrer">
+        <a class="card project featured pill-project" data-reveal="card" style="--delay:300ms" href="/pilllog/">
+          <div>
+            <img class="project-icon" src="/pilllog/icon.svg" width="48" height="48" alt="">
+            <small>Android</small>
+            <h3>PillLog</h3>
+            <p>An offline medication diary for keeping track of reminders, intakes, and stock.</p>
+          </div>
+          <div class="arrow" aria-hidden="true">→</div>
+        </a>
+        <a class="card project project-secondary" data-reveal="card" style="--delay:330ms" href="https://github.com/inchigor/crypto-portfolio" target="_blank" rel="noreferrer">
           <div><small>Local-first tool</small><h3>Crypto Portfolio</h3><p>Local-first crypto portfolio tracker with manual wallets, read-only EVM sync, allocation and portfolio history.</p></div><div class="arrow">↗</div>
         </a>
-        <a class="card project" data-reveal="card" style="--delay:440ms" href="https://inchigor.github.io/draftbook/" target="_blank" rel="noreferrer">
+        <a class="card project project-secondary" data-reveal="card" style="--delay:440ms" href="https://inchigor.github.io/draftbook/" target="_blank" rel="noreferrer">
           <div><small>Web app</small><h3>Draftbook</h3><p>A small, dependency-free, local-first app for writing and saving selected drafts in your browser.</p></div><div class="arrow">↗</div>
         </a>
-        <a class="card project" data-reveal="card" style="--delay:550ms" href="https://github.com/inchigor/ZwsCleanerTool" target="_blank" rel="noreferrer">
+        <a class="card project project-secondary" data-reveal="card" style="--delay:550ms" href="https://github.com/inchigor/ZwsCleanerTool" target="_blank" rel="noreferrer">
           <div><small>Utility</small><h3>ZWS Cleaner Tool</h3><p>A tiny utility for cleaning invisible zero-width characters from text before they become someone else's debugging problem.</p></div><div class="arrow">↗</div>
         </a>
       </div>
