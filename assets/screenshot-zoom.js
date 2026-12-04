@@ -7,7 +7,7 @@ if (screenshotDialog?.showModal) {
     link.addEventListener("click", event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       const thumbnail = link.querySelector("img");
-      fullScreenshot.src = thumbnail.currentSrc || link.href;
+      fullScreenshot.src = link.href || thumbnail.currentSrc;
       fullScreenshot.alt = thumbnail.alt;
       screenshotDialog.showModal();
       event.preventDefault();
