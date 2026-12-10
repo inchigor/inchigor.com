@@ -172,16 +172,19 @@
         label: '01 / PRIVACY',
         fact: 'No trackers. No cookies.',
         caption: 'Keep what matters yours.',
+        time: 0,
       },
       hosting: {
         label: '02 / SELF-HOSTING',
         fact: 'Small tools, self-hosted.',
         caption: 'Run things your way.',
+        time: 10,
       },
       open: {
         label: '03 / OPEN SOURCE',
         fact: 'Flow Notes MIT · PillLog GPL-3.0',
         caption: 'Know what is inside.',
+        time: 24,
       },
     };
     const modeLabel = $('#desk-mode-label');
@@ -203,6 +206,18 @@
           tab.classList.toggle('active', active);
           tab.setAttribute('aria-pressed', String(active));
         });
+        const promoVideo = $('.promo-video', desk);
+        if (promoVideo && typeof data.time === 'number') {
+          const seekAndPlay = () => {
+            try { promoVideo.currentTime = data.time; } catch (e) {}
+            if (!reduced && !motionOff) {
+              const playPromise = promoVideo.play();
+              if (playPromise && playPromise.catch) playPromise.catch(() => {});
+            }
+          };
+          if (promoVideo.readyState >= 1) seekAndPlay();
+          else promoVideo.addEventListener('loadedmetadata', seekAndPlay, { once: true });
+        }
       });
     });
   }

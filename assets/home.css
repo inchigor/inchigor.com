@@ -1043,6 +1043,38 @@ section { position: relative; padding: 86px 0; scroll-margin-top: 92px; }
 [data-theme="night"] .currently b { color: #f1fff9; }
 
 /* --------------------------------------------------------------------------
+   PROMO VIDEO - the hero desk window shows the film instead of the
+   illustrated scenes. Tabs below the window seek to its chapters.
+   -------------------------------------------------------------------------- */
+.desk-window--video { min-height: 0; }
+.desk-window--video .promo-frame {
+  margin: 14px 14px 0;
+  border-radius: 18px;
+}
+.desk-window--video .desk-dock {
+  position: static;
+  transform: none;
+  margin: 12px auto 0;
+}
+.promo-frame {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 18px;
+  background: #090d1a;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .28);
+}
+.promo-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #090d1a;
+}
+@media (max-width: 760px) {
+  .desk-window--video .promo-frame { margin: 10px 10px 0; border-radius: 14px; }
+}
+
+/* --------------------------------------------------------------------------
    8. PROJECTS / ENVELOPES
    -------------------------------------------------------------------------- */
 .project-grid {
@@ -1218,7 +1250,7 @@ section { position: relative; padding: 86px 0; scroll-margin-top: 92px; }
   background: #f3f0e8;
   color: #201d31;
 }
-.zws-kicker { color: #7b7387; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 6.5px; letter-spacing: .13em; }
+.zws-kicker { color: #655e73; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 6.5px; letter-spacing: .13em; }
 .zws-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; letter-spacing: -.02em; }
 .zws-mark { display: inline-block; margin: 0 1px; padding: 0 2px; border-radius: 2px; background: #ffd6c4; color: #9d3d24; }
 .zws-removed { color: #9d3d24; font-size: 8px; font-weight: 700; }
@@ -1939,7 +1971,7 @@ body.page-leaving { opacity: .28; filter: blur(1.5px); transform: scale(.997); }
   html, body { background: #fff !important; background-image: none !important; color: #000 !important; }
   * { box-shadow: none !important; }
   body::before, .site-nav, .vu, .to-top, .mobile-menu, .skip-link,
-  .light-mount, .hero-visual, .hero-bottom, .doodle, .xray-panel,
+  .light-mount, .hero-visual, .hero-bottom, .doodle, .xray-panel, .desk-window--video,
   .xray-grid, .xray-tag, .foot-tools, .tip-actions,
   .qr-modal, .sr-status { display: none !important; }
   main { width: 100%; }
