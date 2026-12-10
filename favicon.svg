@@ -1,7 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <rect width="100" height="100" fill="#0e0e11"/>
-  <text x="50%" y="55%" text-anchor="middle" dominant-baseline="middle"
-        font-size="48" fill="#eaeaea" font-family="system-ui">
-    i
-  </text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1024" height="1024" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#090D1A"/>
+  <circle cx="512" cy="512" r="420" fill="#FF7A1A"/>
+  <defs>
+    <path id="blade" d="M512 208
+      C434 251 322 398 280 537
+      C261 600 251 664 252 727
+      C252 741 262 752 276 752
+      H300 L391 533
+      C373 496 363 455 376 409
+      C393 349 436 316 463 291
+      C489 267 494 237 512 208 Z"/>
+  </defs>
+  <g fill="#05070D">
+    <use xlink:href="#blade"/>
+    <use xlink:href="#blade" transform="translate(1024 0) scale(-1 1)"/>
+  </g>
+  <path d="M391 533 H633 L724 752 H300 Z" fill="#FF7A1A"/>
+  <ellipse cx="512" cy="462" rx="105" ry="132" fill="#05070D"/>
+  <path d="M300 752 H724 V816 H300 Z" fill="#05070D"/>
 </svg>
