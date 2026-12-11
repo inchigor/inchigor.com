@@ -1396,6 +1396,9 @@ section { position: relative; padding: 86px 0; scroll-margin-top: 92px; }
 .blip:nth-of-type(2)::before { animation-delay: .8s; }
 .blip:nth-of-type(3)::before { animation-delay: 1.6s; }
 .blip:nth-of-type(4)::before { animation-delay: 2.4s; }
+.blip:nth-of-type(5)::before { animation-delay: .4s; }
+.blip:nth-of-type(6)::before { animation-delay: 1.2s; }
+.blip:nth-of-type(7)::before { animation-delay: 2s; }
 @keyframes blip-ping { 0% { transform: scale(.7); opacity: .5; } 75%, 100% { transform: scale(1.8); opacity: 0; } }
 .blip-label {
   position: absolute;
