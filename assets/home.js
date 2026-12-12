@@ -178,13 +178,13 @@
         label: '02 / SELF-HOSTING',
         fact: 'Small tools, self-hosted.',
         caption: 'Run things your way.',
-        time: 10,
+        time: 5.75,
       },
       open: {
         label: '03 / OPEN SOURCE',
         fact: 'Flow Notes MIT · PillLog GPL-3.0',
         caption: 'Know what is inside.',
-        time: 24,
+        time: 11.75,
       },
     };
     const modeLabel = $('#desk-mode-label');
